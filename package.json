@@ -1,0 +1,12 @@
+const express = require('express');
+const router = express.Router();
+const productController = require('../controllers/productController');
+const { authenticate, authorize } = require('../middlewares/auth');
+
+router.get('/', productController.getAll);
+router.get('/:id', productController.getOne);
+router.post('/', authenticate, authorize('ADMIN', 'EMPLOYEE'), productController.create);
+router.put('/:id', authenticate, authorize('ADMIN', 'EMPLOYEE'), productController.update);
+router.delete('/:id', authenticate, authorize('ADMIN'), productController.remove);
+
+module.exports = router;
